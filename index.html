@@ -1,0 +1,726 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Little Memories</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Quicksand:wght@400;500;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --wood:#80502f;
+  --paper:#f4e8cd;
+  --brown:#493020;
+}
+
+body{
+  height:100svh;
+  overflow:hidden;
+  font-family:Quicksand,sans-serif;
+  background:#392b22;
+  color:var(--brown);
+}
+
+.scene{
+  position:relative;
+  width:100%;
+  height:100svh;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 30% 35%,rgba(255,220,157,.3),transparent 50%),
+    linear-gradient(115deg,#80634c,#b28b67 55%,#68503c);
+}
+
+/* DINDING */
+.wall{
+  position:absolute;
+  inset:0 0 38% 0;
+  background:
+    linear-gradient(90deg,rgba(50,28,16,.18),transparent 45%,rgba(40,24,15,.15)),
+    linear-gradient(180deg,#87674f,#b18b69);
+}
+
+.wall:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.15;
+  background:repeating-linear-gradient(
+    90deg,transparent 0 115px,rgba(50,30,20,.3) 116px 118px
+  );
+}
+
+/* JENDELA */
+.window{
+  position:absolute;
+  top:5%;
+  right:9%;
+  width:34%;
+  height:31%;
+  border:9px solid #5b402d;
+  background:
+    linear-gradient(120deg,rgba(255,227,165,.8),rgba(159,180,135,.6)),
+    #a4aa83;
+  box-shadow:0 0 35px rgba(255,211,133,.4);
+  overflow:hidden;
+}
+
+.window:before{
+  content:"";
+  position:absolute;
+  width:7px;
+  height:100%;
+  left:50%;
+  background:#634832;
+}
+.window:after{
+  content:"";
+  position:absolute;
+  height:7px;
+  width:100%;
+  top:50%;
+  background:#634832;
+}
+
+.sunbeam{
+  position:absolute;
+  top:0;
+  right:18%;
+  width:42%;
+  height:75%;
+  background:linear-gradient(150deg,rgba(255,225,158,.25),transparent 75%);
+  transform:skewX(-20deg);
+  filter:blur(15px);
+  pointer-events:none;
+}
+
+/* MEJA */
+.desk{
+  position:absolute;
+  left:-7%;
+  width:114%;
+  bottom:-5%;
+  height:64%;
+  perspective:1100px;
+}
+
+.tabletop{
+  position:absolute;
+  inset:0;
+  clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);
+  background:
+    repeating-linear-gradient(
+      3deg,
+      transparent 0 48px,
+      rgba(58,31,17,.12) 49px 52px,
+      transparent 53px 100px
+    ),
+    linear-gradient(180deg,#c08b5d,#a36d43 48%,#79502f);
+  box-shadow:inset 0 12px 25px rgba(255,222,176,.22);
+}
+
+.tabletop:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(100deg,rgba(255,218,167,.2),transparent 40%,rgba(35,20,10,.17)),
+    repeating-linear-gradient(
+      90deg,transparent 0 160px,rgba(255,255,255,.035) 161px 163px
+    );
+}
+
+.table-edge{
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:100%;
+  height:20%;
+  background:
+    repeating-linear-gradient(2deg,transparent 0 35px,rgba(30,16,8,.13) 36px 39px),
+    linear-gradient(180deg,#a46b42,#704329);
+  border-top:9px solid #c18a5c;
+  box-shadow:0 -8px 20px rgba(35,19,10,.25);
+}
+
+/* BAYANGAN UMUM */
+.shadow{
+  position:absolute;
+  background:rgba(43,25,14,.23);
+  filter:blur(12px);
+  border-radius:50%;
+  z-index:1;
+}
+
+/* RADIO */
+.radio-position{
+  position:absolute;
+  z-index:4;
+  left:10%;
+  top:19%;
+  width:23%;
+  height:25%;
+}
+
+.radio-shadow{
+  position:absolute;
+  bottom:-8px;
+  left:5%;
+  width:95%;
+  height:22%;
+  background:rgba(40,22,12,.35);
+  filter:blur(9px);
+  border-radius:50%;
+}
+
+.radio{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  cursor:pointer;
+  border:5px solid #54331e;
+  border-radius:9px;
+  background:linear-gradient(145deg,#c18a53,#88512f);
+  box-shadow:
+    inset 0 3px 7px rgba(255,255,255,.25),
+    0 7px 9px rgba(40,20,10,.25);
+  transform:rotate(-2deg);
+}
+
+.radio-face{
+  position:absolute;
+  left:7%;
+  top:12%;
+  width:86%;
+  height:65%;
+  border:3px solid #68432a;
+  border-radius:5px;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 4px,rgba(50,30,18,.3) 5px 6px),
+    #b77e4d;
+}
+
+.radio-face:after{
+  content:"";
+  position:absolute;
+  right:9%;
+  top:20%;
+  width:25%;
+  aspect-ratio:1;
+  border-radius:50%;
+  border:4px dotted #65432d;
+  background:radial-gradient(circle,#d7b27d 20%,#805333 25%,#a97848 70%);
+}
+
+.radio-label{
+  position:absolute;
+  bottom:5%;
+  left:12%;
+  font-family:serif;
+  font-size:clamp(6px,1vw,10px);
+  letter-spacing:2px;
+  color:#493020;
+}
+
+.radio-light{
+  position:absolute;
+  bottom:12%;
+  right:12%;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#4c301e;
+  z-index:2;
+}
+
+.radio.playing .radio-light{
+  background:#b9ff8d;
+  box-shadow:0 0 12px #b9ff8d;
+}
+
+/* POT BUNGA */
+.plant-position{
+  position:absolute;
+  z-index:4;
+  right:10%;
+  top:6%;
+  width:15%;
+  height:35%;
+}
+
+.plant-shadow{
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:12%;
+  background:rgba(40,20,10,.32);
+  filter:blur(9px);
+  border-radius:50%;
+}
+
+.plant{
+  position:absolute;
+  inset:0;
+}
+
+.pot{
+  position:absolute;
+  bottom:0;
+  left:20%;
+  width:62%;
+  height:39%;
+  background:linear-gradient(90deg,#925438,#d09364 50%,#8e4f31);
+  clip-path:polygon(4% 0,96% 0,80% 100%,20% 100%);
+  box-shadow:inset -7px 0 10px rgba(0,0,0,.2);
+}
+
+.pot:before{
+  content:"";
+  position:absolute;
+  top:0;
+  width:100%;
+  height:13px;
+  border-radius:50%;
+  background:#74432c;
+}
+
+.stem{
+  position:absolute;
+  bottom:32%;
+  left:50%;
+  width:4px;
+  height:60%;
+  background:#415d38;
+}
+
+.leaf{
+  position:absolute;
+  width:45%;
+  height:24%;
+  background:linear-gradient(135deg,#83945a,#3d5a3c);
+  border-radius:100% 0 100% 0;
+}
+.leaf.a{left:8%;top:15%;transform:rotate(-35deg)}
+.leaf.b{right:5%;top:5%;transform:rotate(40deg) scaleX(-1)}
+.leaf.c{left:24%;top:0;transform:rotate(-8deg) scale(.8)}
+.leaf.d{right:10%;top:29%;transform:rotate(55deg) scale(.8)}
+
+/* BUKU TERBUKA */
+.book-position{
+  position:absolute;
+  z-index:6;
+  left:50%;
+  top:38%;
+  width:min(68vw,680px);
+  height:48%;
+  transform:translateX(-50%);
+  perspective:1100px;
+}
+
+.book-shadow{
+  position:absolute;
+  left:4%;
+  right:2%;
+  bottom:-5%;
+  height:18%;
+  border-radius:50%;
+  background:rgba(39,20,10,.4);
+  filter:blur(14px);
+}
+
+.book{
+  position:absolute;
+  inset:0;
+  display:flex;
+  transform:rotate(-2deg);
+  filter:drop-shadow(0 9px 8px rgba(40,20,10,.23));
+}
+
+.page{
+  position:relative;
+  width:50%;
+  height:100%;
+  padding:3%;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 30px,rgba(100,70,40,.035) 31px 32px),
+    linear-gradient(110deg,#f6edda,#e8d8b8);
+  border:1px solid #d0b993;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.page.left{
+  border-radius:8px 2px 2px 8px;
+  box-shadow:inset -9px 0 13px rgba(80,50,25,.12);
+}
+
+.page.right{
+  border-radius:2px 8px 8px 2px;
+  box-shadow:inset 9px 0 13px rgba(80,50,25,.12);
+}
+
+.page:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.25),transparent 50%);
+}
+
+.page video{
+  position:relative;
+  z-index:2;
+  width:100%;
+  height:78%;
+  object-fit:cover;
+  background:#33251b;
+  border:1px solid rgba(90,60,35,.2);
+  border-radius:3px;
+}
+
+.caption{
+  position:relative;
+  z-index:2;
+  margin-top:10px;
+  font-family:"DM Serif Display",serif;
+  font-size:clamp(10px,1.7vw,17px);
+  color:#65462e;
+}
+
+.book-spine{
+  position:absolute;
+  z-index:5;
+  left:50%;
+  top:0;
+  height:100%;
+  width:5px;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,#c9b48e,#8e7351,#eee1c4);
+  box-shadow:0 0 8px rgba(60,40,20,.15);
+}
+
+/* COVER */
+.cover{
+  position:absolute;
+  inset:0;
+  z-index:8;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:linear-gradient(135deg,#785039,#a4764e,#69452e);
+  border:7px solid #5b3b28;
+  border-radius:7px;
+  color:#f5e7c9;
+  transform-origin:left center;
+  transition:transform 1.2s ease,opacity .8s;
+  cursor:pointer;
+  box-shadow:inset 0 0 20px rgba(0,0,0,.2);
+}
+
+.cover h1{
+  font-family:"DM Serif Display",serif;
+  font-size:clamp(23px,4vw,42px);
+  font-weight:400;
+}
+
+.cover p{
+  font-size:10px;
+  letter-spacing:3px;
+  margin-top:15px;
+}
+
+.cover .flower{
+  font-size:30px;
+  margin-bottom:20px;
+}
+
+.book.open .cover{
+  transform:rotateY(-155deg);
+  opacity:0;
+  pointer-events:none;
+}
+
+/* NAVIGASI */
+.controls{
+  position:absolute;
+  z-index:12;
+  bottom:-48px;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+}
+
+.controls button{
+  border:1px solid rgba(255,255,255,.6);
+  border-radius:30px;
+  padding:9px 15px;
+  color:#fff1dc;
+  background:rgba(70,42,25,.75);
+  font-family:inherit;
+  font-size:11px;
+  cursor:pointer;
+}
+
+#pageNumber{
+  color:white;
+  font-size:13px;
+  text-shadow:0 2px 5px #3b2618;
+}
+
+/* TEKS */
+.hint{
+  position:absolute;
+  z-index:15;
+  bottom:2%;
+  width:100%;
+  text-align:center;
+  color:#f7e7ce;
+  font-size:11px;
+  letter-spacing:1px;
+  text-shadow:0 2px 5px #422817;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  .wall{bottom:43%}
+
+  .window{
+    top:6%;
+    right:8%;
+    width:35%;
+    height:26%;
+    border-width:6px;
+  }
+
+  .desk{
+    height:62%;
+    bottom:-3%;
+  }
+
+  .radio-position{
+    left:7%;
+    top:18%;
+    width:25%;
+    height:19%;
+  }
+
+  .plant-position{
+    right:7%;
+    top:8%;
+    width:20%;
+    height:29%;
+  }
+
+  .book-position{
+    top:40%;
+    width:76vw;
+    height:38%;
+  }
+
+  .page{padding:3%}
+  .page video{height:75%}
+  .caption{font-size:11px}
+
+  .controls{
+    bottom:-42px;
+    gap:6px;
+  }
+
+  .controls button{
+    padding:8px 10px;
+    font-size:10px;
+  }
+
+  .hint{
+    bottom:2%;
+    font-size:10px;
+    padding:0 12px;
+  }
+}
+
+@media(max-height:550px){
+  .book-position{height:40%;top:34%}
+  .desk{height:65%}
+}
+</style>
+</head>
+
+<body>
+<div class="scene">
+
+  <div class="wall"></div>
+  <div class="sunbeam"></div>
+  <div class="window"></div>
+
+  <div class="desk">
+    <div class="tabletop"></div>
+    <div class="table-edge"></div>
+
+    <!-- RADIO -->
+    <div class="radio-position">
+      <div class="radio-shadow"></div>
+      <button class="radio" id="radio" aria-label="Putar musik">
+        <div class="radio-face"></div>
+        <span class="radio-label">MEMORIES FM</span>
+        <span class="radio-light"></span>
+      </button>
+    </div>
+
+    <!-- TANAMAN -->
+    <div class="plant-position">
+      <div class="plant-shadow"></div>
+      <div class="plant">
+        <div class="stem"></div>
+        <div class="leaf a"></div>
+        <div class="leaf b"></div>
+        <div class="leaf c"></div>
+        <div class="leaf d"></div>
+        <div class="pot"></div>
+      </div>
+    </div>
+
+    <!-- BUKU -->
+    <div class="book-position">
+      <div class="book-shadow"></div>
+
+      <div class="book" id="book">
+        <div class="page left">
+          <video id="videoLeft" controls playsinline preload="metadata"></video>
+          <div class="caption" id="captionLeft">Memory 01</div>
+        </div>
+
+        <div class="page right">
+          <video id="videoRight" controls playsinline preload="metadata"></video>
+          <div class="caption" id="captionRight">Memory 02</div>
+        </div>
+
+        <div class="book-spine"></div>
+
+        <div class="cover" id="cover">
+          <div class="flower">✿</div>
+          <h1>Our Little<br>Memories</h1>
+          <p>A COLLECTION OF MOMENTS</p>
+          <p style="letter-spacing:1px;margin-top:35px">Klik untuk membuka buku</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="prev">← Sebelumnya</button>
+        <span id="pageNumber">01 / 05</span>
+        <button id="next">Selanjutnya →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hint">Some moments deserve to stay forever.</div>
+
+  <audio id="music" loop>
+    <source src="kau%20rumah%20ku.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+const videos = Array.from({length:9},(_,i)=>({
+  src:`video-${String(i+1).padStart(2,"0")}.mp4`,
+  title:`Memory ${String(i+1).padStart(2,"0")}`
+}));
+
+const book=document.getElementById("book");
+const radio=document.getElementById("radio");
+const music=document.getElementById("music");
+
+const left=document.getElementById("videoLeft");
+const right=document.getElementById("videoRight");
+
+const captionLeft=document.getElementById("captionLeft");
+const captionRight=document.getElementById("captionRight");
+
+const pageNumber=document.getElementById("pageNumber");
+
+let page=0;
+let opened=false;
+const total=Math.ceil(videos.length/2);
+
+function stopVideos(){
+  left.pause();
+  right.pause();
+}
+
+function assignVideo(el,item,caption){
+  if(item){
+    el.style.display="block";
+    el.src=item.src;
+    caption.textContent=item.title;
+  }else{
+    el.pause();
+    el.removeAttribute("src");
+    el.load();
+    el.style.display="none";
+    caption.textContent="";
+  }
+}
+
+function showPage(){
+  stopVideos();
+
+  assignVideo(left,videos[page*2],captionLeft);
+  assignVideo(right,videos[page*2+1],captionRight);
+
+  pageNumber.textContent=
+    `${String(page+1).padStart(2,"0")} / ${String(total).padStart(2,"0")}`;
+}
+
+book.addEventListener("click",(e)=>{
+  if(e.target.closest("button") || e.target.tagName==="VIDEO") return;
+
+  if(!opened){
+    opened=true;
+    book.classList.add("open");
+    showPage();
+  }
+});
+
+document.getElementById("next").onclick=(e)=>{
+  e.stopPropagation();
+  if(!opened || page>=total-1)return;
+  page++;
+  showPage();
+};
+
+document.getElementById("prev").onclick=(e)=>{
+  e.stopPropagation();
+  if(!opened || page<=0)return;
+  page--;
+  showPage();
+};
+
+radio.onclick=async()=>{
+  if(music.paused){
+    try{
+      await music.play();
+      radio.classList.add("playing");
+    }catch(err){
+      alert("Musik belum bisa diputar. Periksa nama file MP3.");
+    }
+  }else{
+    music.pause();
+    radio.classList.remove("playing");
+  }
+};
+</script>
+</body>
+</html>
