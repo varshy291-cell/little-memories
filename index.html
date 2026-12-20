@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#34251e">
+<title>Little Memories — A Book on the Desk</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--ink:#43352c;--paper:#f5ecd9;--paper2:#e9dcc2;--gold:#c39a5b}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;font-family:'DM Sans',sans-serif;color:#f8edda;overflow-x:hidden;background:#30231d}
+.scene{min-height:100svh;position:relative;display:grid;place-items:center;padding:35px 18px 70px;isolation:isolate;background:radial-gradient(ellipse at 50% 28%,#82664c 0,#594332 36%,#30231d 78%)}
+.scene:before{content:"";position:absolute;inset:0;z-index:-2;opacity:.42;background:repeating-linear-gradient(2deg,transparent 0 34px,rgba(15,8,4,.16) 35px 37px),linear-gradient(90deg,rgba(0,0,0,.18),transparent 25% 75%,rgba(0,0,0,.18))}
+.scene:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.42) 100%)}
+.desk-label{position:absolute;top:24px;left:50%;transform:translateX(-50%);text-align:center;letter-spacing:.22em;text-transform:uppercase;font-size:10px;color:#ead8bd;opacity:.78;white-space:nowrap}
+.desk{width:min(1100px,100%);display:flex;align-items:center;justify-content:center;gap:clamp(18px,5vw,70px);position:relative}
+.book-area{width:min(710px,70vw);min-width:0;perspective:1800px;position:relative;filter:drop-shadow(0 25px 22px #170e0a99)}
+.book{width:100%;aspect-ratio:1.48;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.15,1);cursor:pointer}
+.book.closed{transform:rotate(-2deg)}
+.cover{position:absolute;inset:0;border-radius:7px 13px 13px 7px;background:linear-gradient(135deg,#52614b,#293c30 65%,#1d2d24);border:1px solid #b69a68;box-shadow:inset 5px 0 8px #142018,inset -3px 0 8px #9c9a6755;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;backface-visibility:hidden;transition:opacity .5s,transform .8s}
+.cover:before{content:"";position:absolute;inset:13px;border:1px solid #c7b17c99;border-radius:3px}
+.cover .ornament{font-size:28px;color:#d9c18e;margin-bottom:10px}.cover h1{font:600 clamp(23px,4vw,42px) 'Playfair Display',serif;line-height:1.1;margin:0;color:#f3e6c8}.cover p{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#d8c7a4;margin-top:16px}
+.cover small{position:absolute;bottom:24px;font-size:9px;letter-spacing:.12em;color:#cbb88d}
+.book.open{cursor:default}.book.open .cover{opacity:0;pointer-events:none;transform:rotateY(-110deg);transform-origin:left center}
+.spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;border-radius:7px;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .5s .25s;transform:rotate(-1deg)}
+.book.open .spread{opacity:1;pointer-events:auto}
+.page{position:relative;min-width:0;background:linear-gradient(100deg,#e5d8bd,#f7efdF 8%,#f3ead6 94%,#dfd0b4);color:var(--ink);padding:clamp(10px,2vw,24px);box-shadow:inset -9px 0 12px -12px #4c3926}
+.page.left{border-right:1px solid #c8b99c;box-shadow:inset -12px 0 18px -17px #55432d}
+.page.right{box-shadow:inset 12px 0 18px -17px #55432d}
+.page-number{font-size:9px;letter-spacing:.15em;color:#9b8767;text-transform:uppercase}
+.page h2{font:600 clamp(15px,2vw,22px) 'Playfair Display',serif;margin:7px 0 10px}
+.video-frame{width:100%;aspect-ratio:16/10;background:#211b17;border:5px solid #fff9eb;box-shadow:0 4px 13px #4b392833;display:grid;place-items:center;overflow:hidden}
+video{width:100%;height:100%;object-fit:contain;background:#171411}
+.page-note{font:italic clamp(9px,1.2vw,12px) 'Playfair Display',serif;color:#79684e;margin:9px 0 0;line-height:1.5}
+.page.right .video-frame{aspect-ratio:16/10}
+.page-controls{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.nav{border:1px solid #aa9672;background:#e9dec7;color:#554632;border-radius:20px;padding:7px 12px;font:500 10px 'DM Sans';cursor:pointer;transition:.2s}
+.nav:hover{background:#d8c6a5}.nav:disabled{opacity:.35;cursor:not-allowed}
+.spread-count{font-size:9px;color:#9b8767;letter-spacing:.1em}
+.radio{width:clamp(125px,17vw,190px);flex-shrink:0;align-self:center;transform:rotate(2deg);filter:drop-shadow(0 15px 12px #160d0a99);cursor:pointer;user-select:none}
+.radio-body{position:relative;padding:16px 13px 13px;border-radius:12px;background:linear-gradient(145deg,#c9a66e,#8e653c 55%,#69472d);border:2px solid #dfc18a;box-shadow:inset 2px 2px 4px #f3d8a0, inset -4px -5px 8px #4d301e}
+.radio-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:#f4e4c2;font-size:8px;letter-spacing:.13em}
+.radio-window{height:30px;border-radius:4px;background:linear-gradient(90deg,#3c2e20,#79603b,#30271f);border:2px solid #5b4129;display:flex;align-items:center;justify-content:center;color:#f2d49a;font:10px monospace;letter-spacing:.15em;box-shadow:inset 0 0 9px #120d08}
+.radio-speaker{height:52px;margin:10px 2px 8px;border-radius:4px;background:repeating-linear-gradient(0deg,#68472b 0 2px,#b18b58 2px 4px);border:1px solid #785331}
+.radio-bottom{display:flex;justify-content:space-between;align-items:center;color:#f4e4c2;font-size:8px}
+.knob{width:23px;height:23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d89d,#92683b 65%,#51371f);border:2px solid #674a2d;box-shadow:1px 2px 3px #372314}
+.radio-hint{text-align:center;font-size:9px;color:#e8d4b4;margin-top:10px;letter-spacing:.04em}
+.radio.playing .radio-window{color:#c6f0bb;text-shadow:0 0 8px #b7f3a2}
+.under-note{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:10px;color:#ddc7a7;opacity:.75;text-align:center;width:90%}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#f2e7d2;color:#49382a;padding:10px 16px;border-radius:30px;font-size:11px;box-shadow:0 5px 20px #0004;transition:.3s;pointer-events:none;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:680px){.scene{padding:65px 13px 80px}.desk{flex-direction:column;gap:28px}.book-area{width:min(96vw,620px)}.radio{width:128px;align-self:flex-end;margin-right:8%;margin-top:-4px}.page{padding:9px}.page h2{font-size:14px}.page-note{font-size:9px}.nav{padding:6px 9px;font-size:9px}.page-controls{margin-top:8px}.video-frame{border-width:3px}.radio-speaker{height:35px}.radio-body{padding:11px}.under-note{bottom:15px}.desk-label{top:17px}}
+@media(max-width:390px){.book-area{width:98vw}.page{padding:7px}.page h2{font-size:12px}.page-note{font-size:8px}.nav{padding:5px 7px}.page-number{font-size:7px}}
+</style></head>
+<body>
+<main class="scene">
+  <div class="desk-label">a little place for our memories</div>
+  <section class="desk">
+    <div class="book-area">
+      <div class="book closed" id="book" role="button" aria-label="Buka buku kenangan" tabindex="0">
+        <div class="cover" id="cover">
+          <div class="ornament">✧ ❦ ✧</div><h1>Little<br>Memories</h1>
+          <p>a collection of moments</p><small>OPEN THIS BOOK</small>
+        </div>
+        <div class="spread">
+          <article class="page left">
+            <div class="page-number" id="leftNumber">PAGE 01</div>
+            <h2 id="leftTitle">A little moment</h2>
+            <div class="video-frame"><video id="leftVideo" controls playsinline preload="metadata"></video></div>
+            <p class="page-note" id="leftNote">Some moments deserve to be kept.</p>
+          </article>
+          <article class="page right">
+            <div class="page-number" id="rightNumber">PAGE 02</div>
+            <h2 id="rightTitle">And another one</h2>
+            <div class="video-frame"><video id="rightVideo" controls playsinline preload="metadata"></video></div>
+            <p class="page-note" id="rightNote">Turn the page when you're ready.</p>
+            <div class="page-controls">
+              <button class="nav" id="prev" type="button">← Back</button>
+              <span class="spread-count" id="spreadCount">01 / 05</span>
+              <button class="nav" id="next" type="button">Next →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="radio" id="radio" role="button" tabindex="0" aria-label="Putar musik dari radio">
+      <div class="radio-body">
+        <div class="radio-top"><span>RADIO</span><span>♫ FM</span></div>
+        <div class="radio-window" id="radioDisplay">PRESS PLAY</div>
+        <div class="radio-speaker"></div>
+        <div class="radio-bottom"><span>VOLUME ◉</span><span class="knob"></span></div>
+      </div>
+      <div class="radio-hint" id="radioHint">tap radio to play music</div>
+    </div>
+  </section>
+  <div class="under-note">take your time · every page holds a little memory</div>
+</main>
+<audio id="music" loop preload="none" src="audio/kau-rumahku.mp3"></audio>
+<div class="toast" id="toast"></div>
+<script>
+const videos = Array.from({length:9},(_,i)=>`videos/video-${String(i+1).padStart(2,'0')}.mp4`);
+const book=document.getElementById('book'), leftVideo=document.getElementById('leftVideo'), rightVideo=document.getElementById('rightVideo');
+const music=document.getElementById('music'), radio=document.getElementById('radio'), toast=document.getElementById('toast');
+let spread=0, opened=false, toastTimer;
+const total=Math.ceil(videos.length/2);
+function say(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2500)}
+function stopVideo(v){v.pause();v.removeAttribute('src');v.load()}
+function setVideo(v,index,titleId,noteId,numId){
+  const title=document.getElementById(titleId),note=document.getElementById(noteId),num=document.getElementById(numId);
+  if(index<videos.length){
+    v.src=videos[index];title.textContent=`Memory ${String(index+1).padStart(2,'0')}`;
+    note.textContent='A small moment, kept here.';num.textContent=`PAGE ${String(index+1).padStart(2,'0')}`;
+  }else{stopVideo(v);title.textContent='';note.textContent='';num.textContent='';}
+}
+function render(){
+  const a=spread*2,b=a+1;
+  setVideo(leftVideo,a,'leftTitle','leftNote','leftNumber');
+  setVideo(rightVideo,b,'rightTitle','rightNote','rightNumber');
+  document.getElementById('spreadCount').textContent=`${String(spread+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}`;
+  document.getElementById('prev').disabled=spread===0;
+  document.getElementById('next').disabled=spread===total-1;
+}
+function openBook(){if(opened)return;opened=true;book.classList.remove('closed');book.classList.add('open');book.removeAttribute('role');render();}
+book.addEventListener('click',e=>{if(!opened)openBook()});
+book.addEventListener('keydown',e=>{if(!opened&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openBook()}});
+document.getElementById('prev').addEventListener('click',()=>{if(spread>0){stopVideo(leftVideo);stopVideo(rightVideo);spread--;render()}});
+document.getElementById('next').addEventListener('click',()=>{if(spread<total-1){stopVideo(leftVideo);stopVideo(rightVideo);spread++;render()}});
+async function toggleMusic(){
+  if(music.paused){
+    try{await music.play();radio.classList.add('playing');document.getElementById('radioDisplay').textContent='♪ PLAYING';document.getElementById('radioHint').textContent='tap radio to pause';}
+    catch(e){say('Tambahkan file lagu ke folder audio dengan nama kau-rumahku.mp3');}
+  }else{music.pause();radio.classList.remove('playing');document.getElementById('radioDisplay').textContent='PRESS PLAY';document.getElementById('radioHint').textContent='tap radio to play music';}
+}
+radio.addEventListener('click',toggleMusic);radio.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleMusic()}});
+</script></body></html>
